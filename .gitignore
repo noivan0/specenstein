@@ -1,0 +1,7 @@
+# OS / editor noise
+.DS_Store
+*.log
+
+# NOTE: .kiro/ is intentionally NOT ignored.
+# The Kiroween rules require the /.kiro directory (specs, hooks, steering)
+# to be visible in the repository — ignoring it is a disqualification risk.
