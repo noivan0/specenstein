@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Specenstein — The Spec Laboratory</title>
+<meta name="description" content="Drop a raw idea into the lab. Specenstein stitches it into a Kiro-style spec: EARS requirements, design summary, and an ordered task list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="lab-header">
+  <div class="wordmark">🎃 SPECENSTEIN</div>
+  <p class="tagline">The Spec Laboratory — drop in a raw idea, stitch out a real specification.</p>
+  <div class="lantern-wrap" aria-hidden="true">
+    <div class="lantern">
+      <div class="lantern-fill" id="lanternFill"></div>
+      <span class="lantern-face">🎃</span>
+    </div>
+    <div class="lantern-label" id="lanternLabel">The lantern is dark. Stitch a spec and finish its tasks to light it.</div>
+  </div>
+</header>
+
+<main>
+  <section class="panel input-lab" aria-labelledby="labTitle">
+    <h2 id="labTitle">🧪 The Input Vat</h2>
+    <label for="projectName">Project name <span class="optional">(optional)</span></label>
+    <input id="projectName" type="text" placeholder="e.g. Haunted Tour Booker" autocomplete="off">
+    <label for="ideaInput">Your specimen — describe the app you want to build</label>
+    <textarea id="ideaInput" rows="5" placeholder="e.g. A booking app for haunted house tours where visitors pick a time slot, pay online, and get reminder emails before their tour…"></textarea>
+    <p class="warning" id="ideaWarning" role="alert" hidden>⚠️ That specimen is too small — give me at least 10 characters of idea to stitch with.</p>
+    <div class="preset-row">
+      <span>Need a specimen?</span>
+      <button type="button" class="preset" data-preset="0">🏚️ Haunted tour booking</button>
+      <button type="button" class="preset" data-preset="1">👻 Ghost kitchen tracker</button>
+      <button type="button" class="preset" data-preset="2">🎃 Pumpkin patch shop</button>
+    </div>
+    <button id="generateBtn" type="button" class="primary">⚡ Stitch my spec</button>
+  </section>
+
+  <section id="output" hidden>
+    <h2 class="spec-title" id="specTitle"></h2>
+    <p class="spec-meta" id="specMeta"></p>
+
+    <div class="jars">
+      <article class="panel jar" aria-labelledby="reqTitle">
+        <h3 id="reqTitle">📜 Jar I — Requirements</h3>
+        <ol id="reqList" class="req-list"></ol>
+      </article>
+
+      <article class="panel jar" aria-labelledby="designTitle">
+        <h3 id="designTitle">🧠 Jar II — Design</h3>
+        <div id="designBody"></div>
+      </article>
+
+      <article class="panel jar" aria-labelledby="taskTitle">
+        <h3 id="taskTitle">🦴 Jar III — Tasks</h3>
+        <div id="taskBody"></div>
+      </article>
+    </div>
+
+    <div class="actions">
+      <button id="exportBtn" type="button" class="primary">📦 Release the creature — export .kiro spec (.md ×3)</button>
+      <button id="clearBtn" type="button" class="ghost">🗑️ Clear specimen</button>
+    </div>
+    <p class="export-note" id="exportNote" hidden></p>
+  </section>
+
+  <section class="panel how" aria-labelledby="howTitle">
+    <h2 id="howTitle">How the lab works</h2>
+    <ol>
+      <li><strong>Describe</strong> — one paragraph about the app in your head.</li>
+      <li><strong>Stitch</strong> — the lab detects capabilities (logins, payments, bookings…) and generates EARS requirements, a design summary, and a dependency-ordered task list.</li>
+      <li><strong>Release</strong> — export three Markdown files shaped exactly like a <code>.kiro/specs/&lt;feature&gt;/</code> folder and drop them into your own Kiro workspace.</li>
+    </ol>
+    <p class="how-note">Specenstein itself was built spec-first: this repository's <code>.kiro/</code> folder holds the steering docs, the EARS spec, and the task list that produced this page. The tool generates the same artifacts it was built from.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built with Kiro's spec-driven workflow for Kiroween 2026 · Costume Contest · MIT License · No servers, no tracking — everything happens in your browser.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
