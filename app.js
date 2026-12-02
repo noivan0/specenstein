@@ -106,6 +106,8 @@ function buildRequirements(analysis, title) {
   reqs.push({ pattern: "event-driven", text: "WHEN there is nothing to show yet, THE SYSTEM SHALL display an empty state that explains what will appear there and how to create the first item." });
   reqs.push({ pattern: "optional", text: "WHERE the user is on a keyboard only, THE SYSTEM SHALL make every action reachable and operable with a visible focus indicator." });
   reqs.push({ pattern: "ubiquitous", text: "THE SYSTEM SHALL present a confirmation or error message for every action that changes stored data." });
+  reqs.push({ pattern: "ubiquitous", text: "THE SYSTEM SHALL render the main view within two seconds on a mid-range mobile device over a 4G connection." });
+  reqs.push({ pattern: "event-driven", text: "WHEN an action fails because storage is unavailable, THE SYSTEM SHALL warn the user that changes will not be saved before letting them continue." });
   return reqs;
 }
 
