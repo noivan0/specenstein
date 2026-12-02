@@ -73,9 +73,16 @@ const PRESETS = [
 
 function analyzeIdea(text) {
   const lower = " " + text.toLowerCase() + " ";
-  const found = CAPABILITIES.filter(c =>
-    c.keywords.some(k => lower.includes(k))
-  );
+  // Order detected capabilities by first mention in the idea, so the
+  // earliest-mentioned capability reads as the product's core workflow.
+  const found = CAPABILITIES
+    .map(c => {
+      const hits = c.keywords.map(k => lower.indexOf(k)).filter(i => i >= 0);
+      return { cap: c, first: hits.length ? Math.min(...hits) : -1 };
+    })
+    .filter(x => x.first >= 0)
+    .sort((a, b) => a.first - b.first)
+    .map(x => x.cap);
 
   // Entities: quoted terms and Capitalized Phrases, deduplicated, max 5.
   const entities = [];
@@ -89,7 +96,11 @@ function analyzeIdea(text) {
   }
 
   const words = text.replace(/\s+/g, " ").trim().split(" ");
-  const derivedTitle = words.slice(0, 5).join(" ").replace(/[.…]+$/, "");
+  const stop = new Set(["a", "an", "the", "for", "with", "to", "of", "and", "where", "that"]);
+  const titleWords = words.slice(0, 6);
+  while (titleWords.length > 2 && stop.has(titleWords[titleWords.length - 1].toLowerCase().replace(/[^a-z]/g, ""))) titleWords.pop();
+  const derivedTitle = titleWords.join(" ").replace(/[.…]+$/, "")
+    .replace(/\b\w/g, ch => ch.toUpperCase());
   return { capabilities: found, entities, derivedTitle };
 }
 
@@ -98,7 +109,7 @@ function buildRequirements(analysis, title) {
   const caps = analysis.capabilities;
   const main = caps.length ? caps[0].name.toLowerCase() : "core";
 
-  reqs.push({ pattern: "ubiquitous", text: `THE SYSTEM SHALL let a user complete the core ${main} workflow of ${title} from a single page without installing anything.` });
+  reqs.push({ pattern: "ubiquitous", text: `THE SYSTEM SHALL let a user complete the core ${main} workflow of the "${title}" project from a single page without installing anything.` });
   caps.forEach(c => reqs.push({ pattern: "capability:" + c.id, text: c.requirement }));
   reqs.push({ pattern: "event-driven", text: "WHEN the user submits the main form with missing or invalid fields, THE SYSTEM SHALL mark each invalid field inline and SHALL NOT discard the values already entered." });
   reqs.push({ pattern: "state-driven", text: "WHILE the system is processing a submission, THE SYSTEM SHALL disable the submit control and SHALL show progress so the action cannot be triggered twice." });
