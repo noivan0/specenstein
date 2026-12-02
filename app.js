@@ -75,9 +75,15 @@ function analyzeIdea(text) {
   const lower = " " + text.toLowerCase() + " ";
   // Order detected capabilities by first mention in the idea, so the
   // earliest-mentioned capability reads as the product's core workflow.
+  // Boundary-aware match: a keyword must start at a word boundary so that
+  // e.g. "dm" does not fire inside "admin" (suffixes like -s/-ing still match).
+  const hitIndex = k => {
+    const m = new RegExp("(^|[^a-z])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).exec(lower);
+    return m ? m.index + m[1].length : -1;
+  };
   const found = CAPABILITIES
     .map(c => {
-      const hits = c.keywords.map(k => lower.indexOf(k)).filter(i => i >= 0);
+      const hits = c.keywords.map(hitIndex).filter(i => i >= 0);
       return { cap: c, first: hits.length ? Math.min(...hits) : -1 };
     })
     .filter(x => x.first >= 0)
